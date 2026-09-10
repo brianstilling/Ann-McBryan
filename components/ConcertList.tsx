@@ -43,11 +43,15 @@ const DateBlock: React.FC<{ date: string; variant?: 'standard' | 'large' }> = ({
   const parts = date.split(' ');
   const month = parts[0];
   const day = parts[1]?.replace(',', '') || '??';
+  const year = parts[2];
   
   return (
     <div className={`flex flex-col items-center justify-center border-[#260B01]/10 ${isLarge ? 'min-w-[120px] pr-10 border-r' : 'min-w-[100px] border-r pr-10 md:pr-16'}`}>
       <span className={`${isLarge ? 'text-6xl' : 'text-5xl'} font-serif text-[#260B01] font-bold leading-none group-hover:text-[#8D5B2F] transition-colors`}>{day}</span>
-      <span className={`${isLarge ? 'text-xs mt-3' : 'text-[10px] mt-3'} font-vintage tracking-[0.4em] text-[#8D5B2F] font-bold uppercase opacity-80`}>{month}</span>
+      <span className={`${isLarge ? 'text-xs mt-2' : 'text-[10px] mt-2'} font-vintage tracking-[0.4em] text-[#8D5B2F] font-bold uppercase opacity-80`}>{month}</span>
+      {year && (
+        <span className={`${isLarge ? 'text-[10px] mt-1.5' : 'text-[9px] mt-1'} font-vintage tracking-[0.25em] text-[#8D5B2F] font-bold opacity-80`}>{year}</span>
+      )}
     </div>
   );
 };
@@ -208,10 +212,12 @@ export const ConcertList: React.FC<ConcertListProps> = ({ sessions }) => {
     return concertDate <= new Date('2026-08-31');
   });
 
-  const otherPlannedSessions = otherUpcoming.filter(concert => {
+  const otherPlannedSessions = sessions.filter(concert => {
     if (concert.date.toLowerCase().includes('announced')) return false;
     const concertDate = new Date(concert.date);
-    return concertDate > new Date('2026-08-31');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return concertDate >= today && concertDate > new Date('2026-08-31');
   });
 
   return (

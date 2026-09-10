@@ -187,7 +187,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                         <span className="text-[10px] uppercase tracking-[0.4em] font-bold font-vintage">July 2027 Calendar</span>
                       </div>
                       <p className="text-xs text-white/40 leading-relaxed italic">
-                        All dates in July 2027 are completely open for stop requests. Select your preferred date(s) from the calendar to invite us to your space.
+                        Dates in July 2027 are available for tour stop requests. Select your preferred open date(s) from the calendar to invite us to your space.
                       </p>
                     </div>
                   </div>
@@ -269,7 +269,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <label className="text-[9px] uppercase tracking-[0.4em] text-[#8D5B2F] font-bold block">Proposed July 2027 Dates</label>
-                          <span className="text-[9px] text-[#260B01]/50 font-serif italic">All dates are free & open for 2027 requests</span>
+                          <span className="text-[9px] text-[#260B01]/50 font-serif italic">Select your preferred open date(s)</span>
                         </div>
                         <div className="flex items-center gap-4">
                           <div className="flex items-center gap-2">
@@ -279,6 +279,10 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                           <div className="flex items-center gap-2">
                             <div className="w-2.5 h-2.5 rounded-full bg-[#8D5B2F]"></div>
                             <span className="text-[8px] font-vintage tracking-widest text-[#8D5B2F] uppercase font-bold">Selected</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2.5 h-2.5 rounded-full bg-[#260B01]/20"></div>
+                            <span className="text-[8px] font-vintage tracking-widest text-[#260B01]/40 uppercase font-bold">Booked</span>
                           </div>
                         </div>
                       </div>

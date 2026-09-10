@@ -257,5 +257,17 @@ export const TOUR_DATA: Concert[] = [
     status: 'upcoming',
     coordinates: { lat: 56.3575, lng: 9.865 },
     ticketsUrl: 'https://www.kultunaut.dk/perl/arrmore/type-nynaut/type-nynaut?ArrNr=20066825'
+  },
+  {
+    id: 'session-2027-dumfries-coach-horses',
+    city: 'Dumfries, Scotland',
+    country: 'Scotland',
+    venue: 'The Coach and Horses',
+    address: '66 Whitesands, Dumfries, Dumfriesshire, DG1 2RS, Scotland',
+    date: 'July 11, 2027',
+    time: '15:00',
+    status: 'upcoming',
+    coordinates: { lat: 55.0677, lng: -3.6126 },
+    ticketsUrl: 'https://www.facebook.com/AnnMcBryanDuo'
   }
 ];
