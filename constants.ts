@@ -259,8 +259,20 @@ export const TOUR_DATA: Concert[] = [
     ticketsUrl: 'https://www.kultunaut.dk/perl/arrmore/type-nynaut/type-nynaut?ArrNr=20066825'
   },
   {
+    id: 'session-2027-carlisle-cathedral-fratry',
+    city: 'Carlisle',
+    country: 'United Kingdom',
+    venue: 'Carlisle Cathedral, the Fratry Hall',
+    address: 'Carlisle Cathedral, The Abbey, Carlisle, CA3 8TZ, United Kingdom',
+    date: 'July 7, 2027',
+    time: '14:00-15:00',
+    status: 'upcoming',
+    coordinates: { lat: 54.8941, lng: -2.9386 },
+    ticketsUrl: 'https://carlislecathedral.org.uk/'
+  },
+  {
     id: 'session-2027-dumfries-coach-horses',
-    city: 'Dumfries, Scotland',
+    city: 'Dumfries',
     country: 'Scotland',
     venue: 'The Coach and Horses',
     address: '66 Whitesands, Dumfries, Dumfriesshire, DG1 2RS, Scotland',

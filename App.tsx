@@ -43,7 +43,7 @@ const App: React.FC = () => {
     window.addEventListener('hashchange', handleHashChange);
 
     // Versioning check to ensure new 2027 concerts and updates display correctly
-    const DATA_VERSION = 'v1.58_scotland_dumfries_2027';
+    const DATA_VERSION = 'v1.60_carlisle_dedup_and_fix';
     const savedVersion = localStorage.getItem('ann_mcbryan_data_ver');
     const savedSessions = localStorage.getItem('ann_mcbryan_sessions');
     

@@ -56,132 +56,148 @@ const DateBlock: React.FC<{ date: string; variant?: 'standard' | 'large' }> = ({
   );
 };
 
-const FeaturedSession: React.FC<{ concert: Concert }> = ({ concert }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    className="group relative mb-16 p-0.5 bg-gradient-to-br from-[#D4AF37]/30 via-[#D4AF37]/5 to-transparent rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(38,11,1,0.1)]"
-  >
-    <div className="bg-[#DBD5CA]/60 backdrop-blur-xl rounded-[2.4rem] overflow-hidden relative border border-white/30">
-      <div className="relative z-10 p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-        <div className="flex flex-col md:flex-row items-center gap-10 text-center md:text-left">
-          <DateBlock date={concert.date} variant="large" />
-          
-          <div>
-            <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
-              <span className="px-3 py-1 bg-[#260B01] text-white text-[8px] font-vintage font-bold tracking-[0.2em] rounded-full shadow-md flex items-center gap-2">
-                <Star className="w-2.5 h-2.5 text-[#D4AF37] fill-[#D4AF37]" />
-                UPCOMING SESSION
-              </span>
-              <div className="flex items-center gap-2 text-[#8D5B2F]">
-                <Clock className="w-3 h-3" />
-                <span className="text-[9px] font-bold tracking-widest">{concert.time}</span>
+const FeaturedSession: React.FC<{ concert: Concert }> = ({ concert }) => {
+  const country = (concert.country || '').trim();
+  let city = (concert.city || '').trim();
+  if (country && city.toLowerCase().endsWith(country.toLowerCase())) {
+    city = city.replace(new RegExp(`,?\\s*${country}$`, 'i'), '').trim();
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="group relative mb-16 p-0.5 bg-gradient-to-br from-[#D4AF37]/30 via-[#D4AF37]/5 to-transparent rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(38,11,1,0.1)]"
+    >
+      <div className="bg-[#DBD5CA]/60 backdrop-blur-xl rounded-[2.4rem] overflow-hidden relative border border-white/30">
+        <div className="relative z-10 p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div className="flex flex-col md:flex-row items-center gap-10 text-center md:text-left">
+            <DateBlock date={concert.date} variant="large" />
+            
+            <div>
+              <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
+                <span className="px-3 py-1 bg-[#260B01] text-white text-[8px] font-vintage font-bold tracking-[0.2em] rounded-full shadow-md flex items-center gap-2">
+                  <Star className="w-2.5 h-2.5 text-[#D4AF37] fill-[#D4AF37]" />
+                  UPCOMING SESSION
+                </span>
+                <div className="flex items-center gap-2 text-[#8D5B2F]">
+                  <Clock className="w-3 h-3" />
+                  <span className="text-[9px] font-bold tracking-widest">{concert.time}</span>
+                </div>
+              </div>
+              
+              <h3 className="text-4xl md:text-5xl font-serif text-[#260B01] font-bold mb-3 tracking-tight group-hover:text-[#8D5B2F] transition-colors">
+                {city}{country && <>, <span className="text-[#8D5B2F] italic font-normal">{country}</span></>}
+              </h3>
+              
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-center md:justify-start gap-2.5 text-[#260B01]">
+                  <MapPin className="w-4 h-4 text-[#D4AF37]" />
+                  <span className="text-xl font-serif italic font-bold">{concert.venue}</span>
+                </div>
+                {concert.address && (
+                  <p className="text-[12px] text-[#260B01]/50 ml-0 md:ml-7 font-medium">
+                    {concert.address}
+                  </p>
+                )}
               </div>
             </div>
-            
-            <h3 className="text-4xl md:text-5xl font-serif text-[#260B01] font-bold mb-3 tracking-tight group-hover:text-[#8D5B2F] transition-colors">
-              {concert.city}, <span className="text-[#8D5B2F] italic font-normal">{concert.country}</span>
-            </h3>
-            
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-center md:justify-start gap-2.5 text-[#260B01]">
-                <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                <span className="text-xl font-serif italic font-bold">{concert.venue}</span>
+          </div>
+
+          <div className="flex flex-col items-center lg:items-end gap-5 w-full lg:w-auto">
+            {concert.status !== 'private' ? (
+              <a 
+                href={concert.ticketsUrl || "https://www.facebook.com/AnnMcBryanDuo"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full lg:w-auto px-10 py-5 bg-[#260B01] hover:bg-[#D4AF37] text-white hover:text-[#260B01] rounded-[1.5rem] font-vintage tracking-[0.4em] text-[10px] uppercase font-bold transition-all duration-500 shadow-xl flex items-center justify-center gap-3 group/btn"
+              >
+                <span>JOIN SESSION</span>
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform" />
+              </a>
+            ) : (
+              <div className="w-full lg:w-auto px-10 py-5 bg-[#939789]/20 text-[#260B01]/70 rounded-[1.5rem] font-vintage tracking-[0.4em] text-[10px] uppercase font-bold flex items-center justify-center gap-3 border border-[#260B01]/5">
+                <Lock className="w-4 h-4 text-[#939789]" />
+                <span>PRIVATE EVENT</span>
               </div>
-              {concert.address && (
-                <p className="text-[12px] text-[#260B01]/50 ml-0 md:ml-7 font-medium">
-                  {concert.address}
-                </p>
-              )}
+            )}
+            <span className="text-[8px] font-bold tracking-[0.4em] uppercase text-[#D4AF37] flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></div>
+              {getStatusText(concert.status)}
+            </span>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const SessionRow: React.FC<{ concert: Concert; index: number }> = ({ concert, index }) => {
+  const country = (concert.country || '').trim();
+  let city = (concert.city || '').trim();
+  if (country && city.toLowerCase().endsWith(country.toLowerCase())) {
+    city = city.replace(new RegExp(`,?\\s*${country}$`, 'i'), '').trim();
+  }
+
+  return (
+    <motion.div
+      id={`concert-${concert.id}`}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="group relative flex flex-col md:flex-row md:items-center justify-between p-8 bg-white/40 hover:bg-white backdrop-blur-md border border-[#260B01]/5 hover:border-[#D4AF37]/30 rounded-[2rem] transition-all duration-500 shadow-sm hover:shadow-xl scroll-mt-32"
+    >
+      <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+        <DateBlock date={concert.date} />
+        <div>
+          <div className="flex items-center gap-3 mb-1.5">
+            <span className="text-[9px] font-bold tracking-[0.2em] text-[#8D5B2F] uppercase">{country}</span>
+            <div className="h-px w-6 bg-[#8D5B2F]/30"></div>
+            {concert.time && concert.time !== 'TBA' && (
+              <div className="flex items-center gap-1.5 text-[#8D5B2F]">
+                <Clock className="w-2.5 h-2.5" />
+                <span className="text-[9px] font-bold tracking-widest">{concert.time}</span>
+              </div>
+            )}
+          </div>
+          <h3 className="text-3xl font-serif text-[#260B01] mb-2 leading-tight font-bold group-hover:text-[#8D5B2F] transition-colors">{city}</h3>
+          <div className="flex items-start gap-2.5 text-[13px] text-[#260B01]/50 italic font-serif">
+            <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+            <div className="flex flex-col">
+              <span className="font-bold text-[#260B01]/70">{concert.venue}</span>
+              {concert.address && <span className="text-[10px] opacity-60 not-italic font-sans tracking-wide mt-0.5">{concert.address}</span>}
             </div>
           </div>
         </div>
-
-        <div className="flex flex-col items-center lg:items-end gap-5 w-full lg:w-auto">
-          {concert.status !== 'private' ? (
+      </div>
+      <div className="mt-8 md:mt-0 flex items-center gap-5">
+        {concert.status !== 'private' ? (
+          <>
             <a 
               href={concert.ticketsUrl || "https://www.facebook.com/AnnMcBryanDuo"}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full lg:w-auto px-10 py-5 bg-[#260B01] hover:bg-[#D4AF37] text-white hover:text-[#260B01] rounded-[1.5rem] font-vintage tracking-[0.4em] text-[10px] uppercase font-bold transition-all duration-500 shadow-xl flex items-center justify-center gap-3 group/btn"
+              className="relative px-10 py-4 bg-[#260B01] hover:bg-[#D4AF37] hover:text-[#260B01] text-white font-bold font-vintage tracking-[0.3em] text-[9px] rounded-full transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-xl group/btn"
             >
-              <span>JOIN SESSION</span>
-              <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1.5 transition-transform" />
+              <span>INFO</span>
+              <Ticket className="w-3.5 h-3.5 group-hover/btn:rotate-12 transition-transform" />
             </a>
-          ) : (
-            <div className="w-full lg:w-auto px-10 py-5 bg-[#939789]/20 text-[#260B01]/70 rounded-[1.5rem] font-vintage tracking-[0.4em] text-[10px] uppercase font-bold flex items-center justify-center gap-3 border border-[#260B01]/5">
-              <Lock className="w-4 h-4 text-[#939789]" />
-              <span>PRIVATE EVENT</span>
-            </div>
-          )}
-          <span className="text-[8px] font-bold tracking-[0.4em] uppercase text-[#D4AF37] flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></div>
-            {getStatusText(concert.status)}
-          </span>
-        </div>
-      </div>
-    </div>
-  </motion.div>
-);
-
-const SessionRow: React.FC<{ concert: Concert; index: number }> = ({ concert, index }) => (
-  <motion.div
-    id={`concert-${concert.id}`}
-    initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.8, ease: "easeOut" }}
-    className="group relative flex flex-col md:flex-row md:items-center justify-between p-8 bg-white/40 hover:bg-white backdrop-blur-md border border-[#260B01]/5 hover:border-[#D4AF37]/30 rounded-[2rem] transition-all duration-500 shadow-sm hover:shadow-xl scroll-mt-32"
-  >
-    <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-      <DateBlock date={concert.date} />
-      <div>
-        <div className="flex items-center gap-3 mb-1.5">
-          <span className="text-[9px] font-bold tracking-[0.2em] text-[#8D5B2F] uppercase">{concert.country}</span>
-          <div className="h-px w-6 bg-[#8D5B2F]/30"></div>
-          {concert.time && concert.time !== 'TBA' && (
-            <div className="flex items-center gap-1.5 text-[#8D5B2F]">
-              <Clock className="w-2.5 h-2.5" />
-              <span className="text-[9px] font-bold tracking-widest">{concert.time}</span>
-            </div>
-          )}
-        </div>
-        <h3 className="text-3xl font-serif text-[#260B01] mb-2 leading-tight font-bold group-hover:text-[#8D5B2F] transition-colors">{concert.city}</h3>
-        <div className="flex items-start gap-2.5 text-[13px] text-[#260B01]/50 italic font-serif">
-          <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
-          <div className="flex flex-col">
-            <span className="font-bold text-[#260B01]/70">{concert.venue}</span>
-            {concert.address && <span className="text-[10px] opacity-60 not-italic font-sans tracking-wide mt-0.5">{concert.address}</span>}
+            <a href={concert.ticketsUrl || "https://www.facebook.com/AnnMcBryanDuo"} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-[#260B01]/5 flex items-center justify-center text-[#260B01]/20 hover:text-[#D4AF37] transition-all">
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </>
+        ) : (
+          <div className="px-8 py-3.5 bg-[#939789]/20 text-[#260B01]/70 rounded-full font-bold font-vintage tracking-[0.3em] text-[9px] uppercase flex items-center gap-2 border border-[#260B01]/5">
+            <Lock className="w-3.5 h-3.5 text-[#939789]" />
+            <span>PRIVATE</span>
           </div>
-        </div>
+        )}
       </div>
-    </div>
-    <div className="mt-8 md:mt-0 flex items-center gap-5">
-      {concert.status !== 'private' ? (
-        <>
-          <a 
-            href={concert.ticketsUrl || "https://www.facebook.com/AnnMcBryanDuo"}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative px-10 py-4 bg-[#260B01] hover:bg-[#D4AF37] hover:text-[#260B01] text-white font-bold font-vintage tracking-[0.3em] text-[9px] rounded-full transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-xl group/btn"
-          >
-            <span>INFO</span>
-            <Ticket className="w-3.5 h-3.5 group-hover/btn:rotate-12 transition-transform" />
-          </a>
-          <a href={concert.ticketsUrl || "https://www.facebook.com/AnnMcBryanDuo"} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-[#260B01]/5 flex items-center justify-center text-[#260B01]/20 hover:text-[#D4AF37] transition-all">
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </>
-      ) : (
-        <div className="px-8 py-3.5 bg-[#939789]/20 text-[#260B01]/70 rounded-full font-bold font-vintage tracking-[0.3em] text-[9px] uppercase flex items-center gap-2 border border-[#260B01]/5">
-          <Lock className="w-3.5 h-3.5 text-[#939789]" />
-          <span>PRIVATE</span>
-        </div>
-      )}
-    </div>
-  </motion.div>
-);
+    </motion.div>
+  );
+};
 
 export const ConcertList: React.FC<ConcertListProps> = ({ sessions }) => {
   const now = new Date();
@@ -212,13 +228,13 @@ export const ConcertList: React.FC<ConcertListProps> = ({ sessions }) => {
     return concertDate <= new Date('2026-08-31');
   });
 
-  const otherPlannedSessions = sessions.filter(concert => {
-    if (concert.date.toLowerCase().includes('announced')) return false;
-    const concertDate = new Date(concert.date);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return concertDate >= today && concertDate > new Date('2026-08-31');
-  });
+  const otherPlannedSessions = otherUpcoming
+    .filter(concert => {
+      if (concert.date.toLowerCase().includes('announced')) return false;
+      const concertDate = new Date(concert.date);
+      return concertDate > new Date('2026-08-31');
+    })
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   return (
     <section id="concerts" className="py-24 bg-[#CBB89C] relative overflow-hidden">

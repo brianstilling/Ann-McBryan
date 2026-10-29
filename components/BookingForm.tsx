@@ -35,18 +35,21 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
 
   const julyDays = Array.from({ length: 31 }, (_, i) => i + 1);
 
-  // Get booked days from sessions in July 2027 (all currently free)
-  const bookedDays = sessions
-    .filter(concert => {
-      const dateStr = concert.date.toLowerCase();
-      return dateStr.includes('july') && dateStr.includes('2027');
-    })
-    .map(concert => {
+  // Map of booked days to concert info for July 2027
+  const bookedSessionsMap = new Map<number, Concert>();
+  sessions.forEach(concert => {
+    const dateStr = concert.date.toLowerCase();
+    if (dateStr.includes('july') && dateStr.includes('2027')) {
       const parts = concert.date.split(' ');
       const dayStr = parts[1]?.replace(',', '');
-      return parseInt(dayStr, 10);
-    })
-    .filter(day => !isNaN(day));
+      const day = parseInt(dayStr, 10);
+      if (!isNaN(day)) {
+        bookedSessionsMap.set(day, concert);
+      }
+    }
+  });
+
+  const bookedDays = Array.from(bookedSessionsMap.keys());
 
   const toggleDate = (day: number) => {
     if (bookedDays.includes(day)) return; // Prevent selecting booked dates
@@ -296,6 +299,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                         {julyDays.map(day => {
                           const isBooked = bookedDays.includes(day);
                           const isSelected = selectedDates.includes(day);
+                          const bookedConcert = bookedSessionsMap.get(day);
                           
                           return (
                             <button
@@ -303,6 +307,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                               type="button"
                               disabled={isBooked}
                               onClick={() => toggleDate(day)}
+                              title={isBooked && bookedConcert ? `Reserved: ${bookedConcert.venue} (${bookedConcert.city})` : `July ${day}, 2027 - Available`}
                               className={`
                                 aspect-square flex items-center justify-center text-[10px] md:text-xs font-serif rounded-full transition-all border relative group
                                 ${isBooked 
@@ -334,6 +339,21 @@ export const BookingForm: React.FC<BookingFormProps> = ({ sessions }) => {
                           </span>
                         )}
                       </div>
+                      {bookedDays.length > 0 && (
+                        <div className="pt-2 border-t border-[#260B01]/5 text-[10px] text-[#260B01]/70 font-serif flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                          <span className="font-bold text-[#8D5B2F] font-vintage uppercase text-[9px] tracking-wider flex items-center gap-1">
+                            <Lock className="w-2.5 h-2.5" /> Reserved:
+                          </span>
+                          {bookedDays.sort((a, b) => a - b).map(day => {
+                            const concert = bookedSessionsMap.get(day);
+                            return (
+                              <span key={day} className="inline-flex items-center gap-1 bg-[#260B01]/5 px-2 py-0.5 rounded-md text-[10px]">
+                                <strong className="text-[#260B01]">July {day}:</strong> {concert?.venue} ({concert?.city.split(',')[0]})
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-2">
