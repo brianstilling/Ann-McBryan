@@ -73,7 +73,6 @@ dist
 
 # Optional gatsby build directory
 .cache
-public
 
 # Optional Gridsome build directory
 .temp

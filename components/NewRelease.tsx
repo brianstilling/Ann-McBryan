@@ -1,13 +1,39 @@
-import React, { useState, useEffect } from 'react';
+/// <reference types="vite/client" />
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Headphones, ExternalLink, Maximize2, X, Music } from 'lucide-react';
 
-const JULIAN_COVER_SRC = '/assets/aistudio/Ann___McBryan_-_JULIAN_3418afb6.png';
 const JULIAN_STREAM_URL = 'https://release.landr.com/059442430524';
 
+const bundledImages = import.meta.glob('../src/assets/images/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
 export const NewRelease: React.FC = () => {
-  const [imageError, setImageError] = useState(false);
+  const imageCandidates = useMemo(() => {
+    const matchedBundled = Object.entries(bundledImages)
+      .filter(([path]) => path.toLowerCase().includes('julian'))
+      .map(([, url]) => url);
+
+    return [
+      ...matchedBundled,
+      '/julian-cover.png',
+      '/julian-cover.jpg',
+      '/Ann___McBryan_-_JULIAN_3418afb6.png',
+      '/assets/aistudio/Ann___McBryan_-_JULIAN_3418afb6.png',
+    ];
+  }, []);
+
+  const [candidateIndex, setCandidateIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  const imageError = candidateIndex >= imageCandidates.length;
+  const currentCoverSrc = !imageError ? imageCandidates[candidateIndex] : '';
+
+  const handleImageError = () => {
+    setCandidateIndex((prev) => prev + 1);
+  };
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -45,10 +71,10 @@ export const NewRelease: React.FC = () => {
                 {!imageError ? (
                   <>
                     <img
-                      src={JULIAN_COVER_SRC}
+                      src={currentCoverSrc}
                       alt="Ann & McBryan — Julian single cover art"
                       referrerPolicy="no-referrer"
-                      onError={() => setImageError(true)}
+                      onError={handleImageError}
                       className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span className="absolute bottom-3 right-3 p-2.5 rounded-full bg-[#260B01]/80 text-[#DBD5CA] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 backdrop-blur-sm">
@@ -124,7 +150,7 @@ export const NewRelease: React.FC = () => {
 
       {/* Fullscreen Artwork Lightbox */}
       <AnimatePresence>
-        {isLightboxOpen && (
+        {isLightboxOpen && !imageError && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -154,7 +180,7 @@ export const NewRelease: React.FC = () => {
               className="max-w-2xl w-full flex flex-col items-center gap-5"
             >
               <img
-                src={JULIAN_COVER_SRC}
+                src={currentCoverSrc}
                 alt="Ann & McBryan — Julian single cover art"
                 referrerPolicy="no-referrer"
                 className="w-full aspect-square object-cover rounded-2xl shadow-2xl border border-white/10"
